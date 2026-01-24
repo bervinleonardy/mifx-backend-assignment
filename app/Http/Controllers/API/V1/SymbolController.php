@@ -8,8 +8,13 @@ use App\Http\Resources\SymbolResource;
 use App\Models\Symbol;
 use Illuminate\Http\Request;
 
+/**
+ * Controller CRUD untuk Symbol - instrumen trading
+ * Mengelola data symbol dengan contract size dan rounding strategy
+ */
 class SymbolController extends Controller
 {
+    // List symbols dengan search, sort, pagination
     public function index(Request $request)
     {
         $query = Symbol::query();
@@ -32,6 +37,7 @@ class SymbolController extends Controller
         ]);
     }
 
+    // Buat symbol baru
     public function store(SymbolRequest $request)
     {
         $symbol = Symbol::create($request->validated());
@@ -43,6 +49,7 @@ class SymbolController extends Controller
         ], 201);
     }
 
+    // Detail symbol by ID
     public function show($id)
     {
         $symbol = Symbol::find($id);
@@ -61,6 +68,7 @@ class SymbolController extends Controller
         ]);
     }
 
+    // Update symbol
     public function update(SymbolRequest $request, $id)
     {
         $symbol = Symbol::find($id);
@@ -81,6 +89,7 @@ class SymbolController extends Controller
         ]);
     }
 
+    // Hapus symbol
     public function destroy($id)
     {
         $symbol = Symbol::find($id);

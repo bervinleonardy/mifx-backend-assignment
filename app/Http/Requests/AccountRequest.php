@@ -4,6 +4,10 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * Request validation untuk Account
+ * Validasi input nama dan balance account
+ */
 class AccountRequest extends FormRequest
 {
     public function authorize(): bool
@@ -13,11 +17,9 @@ class AccountRequest extends FormRequest
 
     public function rules(): array
     {
-        $rules = [
-            'name' => 'required|string|max:25',
-            'balance' => 'required|integer',
+        return [
+            'name' => 'required|string|max:25',    // Nama account max 25 karakter
+            'balance' => 'required|integer',       // Balance harus integer
         ];
-
-        return $rules;
     }
 }

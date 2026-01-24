@@ -8,8 +8,13 @@ use App\Http\Resources\ChunkSettingResource;
 use App\Models\ChunkSetting;
 use Illuminate\Http\Request;
 
+/**
+ * Controller CRUD untuk ChunkSetting - konfigurasi pembagian trade
+ * Mengatur delay dan volume maksimum per chunk untuk setiap account-symbol
+ */
 class ChunkSettingController extends Controller
 {
+    // List chunk settings dengan relasi account & symbol
     public function index(Request $request)
     {
         $query = ChunkSetting::with(['account', 'symbol']);
@@ -34,6 +39,7 @@ class ChunkSettingController extends Controller
         ]);
     }
 
+    // Buat chunk setting baru
     public function store(ChunkSettingRequest $request)
     {
         $chunkSetting = ChunkSetting::create($request->validated());
@@ -46,6 +52,7 @@ class ChunkSettingController extends Controller
         ], 201);
     }
 
+    // Detail chunk setting by ID
     public function show($id)
     {
         $chunkSetting = ChunkSetting::with(['account', 'symbol'])->find($id);
@@ -64,6 +71,7 @@ class ChunkSettingController extends Controller
         ]);
     }
 
+    // Update chunk setting
     public function update(ChunkSettingRequest $request, $id)
     {
         $chunkSetting = ChunkSetting::find($id);
@@ -85,6 +93,7 @@ class ChunkSettingController extends Controller
         ]);
     }
 
+    // Hapus chunk setting
     public function destroy($id)
     {
         $chunkSetting = ChunkSetting::find($id);

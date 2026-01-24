@@ -4,6 +4,10 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * Request validation untuk ChunkSetting
+ * Validasi relasi account & symbol, delay, dan volume
+ */
 class ChunkSettingRequest extends FormRequest
 {
     public function authorize(): bool
@@ -14,10 +18,10 @@ class ChunkSettingRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'account_id' => 'required|exists:accounts,id',
-            'symbol_id' => 'required|exists:symbols,id',
-            'delay' => 'required|integer',
-            'volume' => 'required|integer',
+            'account_id' => 'required|exists:accounts,id',  // Harus ada di tabel accounts
+            'symbol_id' => 'required|exists:symbols,id',    // Harus ada di tabel symbols
+            'delay' => 'required|integer',                  // Delay dalam detik
+            'volume' => 'required|integer',                 // Volume maksimum per chunk
         ];
     }
 }

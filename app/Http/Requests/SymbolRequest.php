@@ -6,6 +6,10 @@ use App\Helpers\Rounding;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/**
+ * Request validation untuk Symbol
+ * Validasi nama unique, contract size, dan rounding strategy
+ */
 class SymbolRequest extends FormRequest
 {
     public function authorize(): bool
@@ -21,11 +25,11 @@ class SymbolRequest extends FormRequest
             'name' => [
                 'required',
                 'string',
-                'max:10',
-                Rule::unique('symbols', 'name')->ignore($symbolId)
+                'max:10',                                           // Max 10 karakter
+                Rule::unique('symbols', 'name')->ignore($symbolId)  // Unique kecuali saat update
             ],
-            'contract_size' => 'required|integer',
-            'rounding' => ['required', Rule::in(Rounding::values())],
+            'contract_size' => 'required|integer',                  // Contract size harus integer
+            'rounding' => ['required', Rule::in(Rounding::values())], // Harus salah satu dari enum rounding
         ];
     }
 }
