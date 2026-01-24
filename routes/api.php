@@ -1,11 +1,11 @@
 <?php
 
-use App\Http\Controllers\API\AccountController;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\V1\SymbolController;
+use App\Http\Controllers\API\V1\AccountController;
+use App\Http\Controllers\API\V1\SymbolController;
 use App\Http\Controllers\API\V1\ChunkSettingController;
 use App\Http\Controllers\API\V1\TradeController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
